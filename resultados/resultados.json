@@ -1,0 +1,709 @@
+{
+  "carga": {
+    "aviso_openml": "OpenML indisponível (TypeError); usando cópia local.",
+    "origem_carga": "Arquivo local data\\bank-full.csv",
+    "sha256_arquivo": "b44507c26634736d4a0619ec2d7c4b6ff56a2c63cbeb5176d3134e7b25e416f0"
+  },
+  "n_linhas": 45211,
+  "dados_sha256": "7ced3ff9c30ec57c3644572b59f5e4214dc550caf95f332eb812cf53c5b42077",
+  "distribuicao_alvo": {
+    "no": 39922,
+    "yes": 5289
+  },
+  "qualidade": {
+    "completude": 0.9790357988100241,
+    "unicidade": 1.0,
+    "validade": 0.9999889407445091,
+    "consistencia": 1.0,
+    "indice": 0.9947561848886333
+  },
+  "qualidade_com_estrutural": {
+    "completude": 0.9321820431519139,
+    "unicidade": 1.0,
+    "validade": 0.9999889407445091,
+    "consistencia": 1.0,
+    "indice": 0.9830427459741058
+  },
+  "completude": [
+    {
+      "coluna": "job",
+      "ausentes": 288,
+      "pct_ausentes": 0.006370131162770122,
+      "estrutural": false
+    },
+    {
+      "coluna": "education",
+      "ausentes": 1857,
+      "pct_ausentes": 0.04107407489327818,
+      "estrutural": false
+    },
+    {
+      "coluna": "contact",
+      "ausentes": 13020,
+      "pct_ausentes": 0.28798301298356593,
+      "estrutural": false
+    },
+    {
+      "coluna": "poutcome",
+      "ausentes": 36959,
+      "pct_ausentes": 0.8174780473778506,
+      "estrutural": true
+    }
+  ],
+  "validade": [
+    {
+      "regra": "idade entre 18 e 100",
+      "coluna": "age",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "dia do contato entre 1 e 31",
+      "coluna": "day",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "mês pertence ao domínio jan..dec",
+      "coluna": "month",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "data de contato existe (ex.: não há 31/abr)",
+      "coluna": "day",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "campaign >= 1 (o último contato conta)",
+      "coluna": "campaign",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "duration >= 0 segundos",
+      "coluna": "duration",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "pdays = -1 ou pdays >= 1",
+      "coluna": "pdays",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "pdays = -1 se e somente se previous = 0",
+      "coluna": "pdays",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "poutcome = unknown se e somente se nunca contatado",
+      "coluna": "poutcome",
+      "pct_valido": 0.9998894074450908,
+      "violacoes": 5
+    },
+    {
+      "regra": "saldo entre -10.000 e 150.000 euros",
+      "coluna": "balance",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    },
+    {
+      "regra": "previous <= 100 (plausibilidade)",
+      "coluna": "previous",
+      "pct_valido": 0.9999778814890181,
+      "violacoes": 1
+    },
+    {
+      "regra": "alvo y em {yes, no}",
+      "coluna": "y",
+      "pct_valido": 1.0,
+      "violacoes": 0
+    }
+  ],
+  "consistencia_variantes": 0,
+  "duplicatas": 0,
+  "reidentificacao": {
+    "combinacoes_k1_4QI": 998,
+    "linhas_k_menor_5": 3956,
+    "pct_unicas_com_saldo": 0.8093163168255513
+  },
+  "baseline_maioria": {
+    "acuracia": 0.883,
+    "precisao": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5
+  },
+  "principal": [
+    {
+      "cenario": "principal (bloqueio + sem duration)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.7559,
+      "precisao": 0.2677,
+      "recall": 0.6257,
+      "f1": 0.3749,
+      "roc_auc": 0.7701,
+      "f1_cv_media": 0.3739,
+      "f1_cv_dp": 0.0105,
+      "tempo_s": 11.1
+    },
+    {
+      "cenario": "principal (bloqueio + sem duration)",
+      "modelo": "Árvore de Decisão",
+      "acuracia": 0.8152,
+      "precisao": 0.3294,
+      "recall": 0.5589,
+      "f1": 0.4145,
+      "roc_auc": 0.7541,
+      "f1_cv_media": 0.3875,
+      "f1_cv_dp": 0.0072,
+      "tempo_s": 1.8
+    },
+    {
+      "cenario": "principal (bloqueio + sem duration)",
+      "modelo": "Random Forest",
+      "acuracia": 0.8133,
+      "precisao": 0.3372,
+      "recall": 0.6175,
+      "f1": 0.4362,
+      "roc_auc": 0.7954,
+      "f1_cv_media": 0.4326,
+      "f1_cv_dp": 0.0105,
+      "tempo_s": 15.4
+    },
+    {
+      "cenario": "principal (bloqueio + sem duration)",
+      "modelo": "k-NN",
+      "acuracia": 0.8932,
+      "precisao": 0.6675,
+      "recall": 0.1745,
+      "f1": 0.2767,
+      "roc_auc": 0.7373,
+      "f1_cv_media": 0.2509,
+      "f1_cv_dp": 0.027,
+      "tempo_s": 4.5
+    },
+    {
+      "cenario": "principal (bloqueio + sem duration)",
+      "modelo": "Gradient Boosting",
+      "acuracia": 0.896,
+      "precisao": 0.6825,
+      "recall": 0.2086,
+      "f1": 0.3195,
+      "roc_auc": 0.7955,
+      "f1_cv_media": 0.301,
+      "f1_cv_dp": 0.022,
+      "tempo_s": 19.6
+    }
+  ],
+  "features_principal": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "removidas_principal": {
+    "duration": "remoção manual (minimização)"
+  },
+  "sem_balanceamento": [
+    {
+      "cenario": "principal sem class_weight",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.8946,
+      "precisao": 0.683,
+      "recall": 0.1846,
+      "f1": 0.2907,
+      "roc_auc": 0.7697,
+      "tempo_s": 0.3
+    },
+    {
+      "cenario": "principal sem class_weight",
+      "modelo": "Árvore de Decisão",
+      "acuracia": 0.8943,
+      "precisao": 0.6509,
+      "recall": 0.2079,
+      "f1": 0.3152,
+      "roc_auc": 0.7163,
+      "tempo_s": 0.3
+    },
+    {
+      "cenario": "principal sem class_weight",
+      "modelo": "Random Forest",
+      "acuracia": 0.8962,
+      "precisao": 0.7301,
+      "recall": 0.179,
+      "f1": 0.2874,
+      "roc_auc": 0.7963,
+      "tempo_s": 2.4
+    },
+    {
+      "cenario": "principal sem class_weight",
+      "modelo": "k-NN",
+      "acuracia": 0.8932,
+      "precisao": 0.6675,
+      "recall": 0.1745,
+      "f1": 0.2767,
+      "roc_auc": 0.7373,
+      "tempo_s": 1.3
+    },
+    {
+      "cenario": "principal sem class_weight",
+      "modelo": "Gradient Boosting",
+      "acuracia": 0.896,
+      "precisao": 0.6825,
+      "recall": 0.2086,
+      "f1": 0.3195,
+      "roc_auc": 0.7955,
+      "tempo_s": 5.0
+    }
+  ],
+  "modelo_escolhido": "Random Forest",
+  "minimizacao": [
+    {
+      "cenario": "A. sem política, todas as colunas (com duration)",
+      "modelo": "Random Forest",
+      "acuracia": 0.838,
+      "precisao": 0.4092,
+      "recall": 0.8658,
+      "f1": 0.5557,
+      "roc_auc": 0.9234,
+      "tempo_s": 2.0,
+      "n_features": 16
+    },
+    {
+      "cenario": "A. sem política, todas as colunas (com duration)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.8465,
+      "precisao": 0.4189,
+      "recall": 0.8059,
+      "f1": 0.5513,
+      "roc_auc": 0.9074,
+      "tempo_s": 0.3,
+      "n_features": 16
+    },
+    {
+      "cenario": "B. política de bloqueio ligada",
+      "modelo": "Random Forest",
+      "acuracia": 0.838,
+      "precisao": 0.4092,
+      "recall": 0.8658,
+      "f1": 0.5557,
+      "roc_auc": 0.9234,
+      "tempo_s": 3.9,
+      "n_features": 16
+    },
+    {
+      "cenario": "B. política de bloqueio ligada",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.8465,
+      "precisao": 0.4189,
+      "recall": 0.8059,
+      "f1": 0.5513,
+      "roc_auc": 0.9074,
+      "tempo_s": 0.4,
+      "n_features": 16
+    },
+    {
+      "cenario": "C. B + remove duration (vazamento)",
+      "modelo": "Random Forest",
+      "acuracia": 0.8133,
+      "precisao": 0.3372,
+      "recall": 0.6175,
+      "f1": 0.4362,
+      "roc_auc": 0.7954,
+      "tempo_s": 2.5,
+      "n_features": 15
+    },
+    {
+      "cenario": "C. B + remove duration (vazamento)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.7559,
+      "precisao": 0.2677,
+      "recall": 0.6257,
+      "f1": 0.3749,
+      "roc_auc": 0.7701,
+      "tempo_s": 0.4,
+      "n_features": 15
+    },
+    {
+      "cenario": "D. C + bloqueia protegidos (age, marital)",
+      "modelo": "Random Forest",
+      "acuracia": 0.7953,
+      "precisao": 0.3129,
+      "recall": 0.627,
+      "f1": 0.4175,
+      "roc_auc": 0.7923,
+      "tempo_s": 7.1,
+      "n_features": 13
+    },
+    {
+      "cenario": "D. C + bloqueia protegidos (age, marital)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.7589,
+      "precisao": 0.2691,
+      "recall": 0.6181,
+      "f1": 0.375,
+      "roc_auc": 0.7685,
+      "tempo_s": 0.4,
+      "n_features": 13
+    },
+    {
+      "cenario": "E. D + remove financeiros (balance, default, housing, loan)",
+      "modelo": "Random Forest",
+      "acuracia": 0.815,
+      "precisao": 0.3423,
+      "recall": 0.6314,
+      "f1": 0.444,
+      "roc_auc": 0.7933,
+      "tempo_s": 4.7,
+      "n_features": 9
+    },
+    {
+      "cenario": "E. D + remove financeiros (balance, default, housing, loan)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.7732,
+      "precisao": 0.2781,
+      "recall": 0.5879,
+      "f1": 0.3776,
+      "roc_auc": 0.7572,
+      "tempo_s": 0.3,
+      "n_features": 9
+    },
+    {
+      "cenario": "F. D + remove day (data parcial)",
+      "modelo": "Random Forest",
+      "acuracia": 0.7981,
+      "precisao": 0.3146,
+      "recall": 0.6156,
+      "f1": 0.4164,
+      "roc_auc": 0.7874,
+      "tempo_s": 6.1,
+      "n_features": 12
+    },
+    {
+      "cenario": "F. D + remove day (data parcial)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.7592,
+      "precisao": 0.2698,
+      "recall": 0.62,
+      "f1": 0.376,
+      "roc_auc": 0.7688,
+      "tempo_s": 0.4,
+      "n_features": 12
+    }
+  ],
+  "ablacao": [
+    {
+      "coluna": "month",
+      "f1_sem_coluna": 0.3887,
+      "delta_f1": -0.0475
+    },
+    {
+      "coluna": "age",
+      "f1_sem_coluna": 0.4252,
+      "delta_f1": -0.011
+    },
+    {
+      "coluna": "day",
+      "f1_sem_coluna": 0.4252,
+      "delta_f1": -0.011
+    },
+    {
+      "coluna": "poutcome",
+      "f1_sem_coluna": 0.4277,
+      "delta_f1": -0.0085
+    },
+    {
+      "coluna": "housing",
+      "f1_sem_coluna": 0.4301,
+      "delta_f1": -0.0061
+    },
+    {
+      "coluna": "loan",
+      "f1_sem_coluna": 0.4339,
+      "delta_f1": -0.0023
+    },
+    {
+      "coluna": "education",
+      "f1_sem_coluna": 0.4345,
+      "delta_f1": -0.0017
+    },
+    {
+      "coluna": "previous",
+      "f1_sem_coluna": 0.4347,
+      "delta_f1": -0.0015
+    },
+    {
+      "coluna": "pdays",
+      "f1_sem_coluna": 0.4354,
+      "delta_f1": -0.0008
+    },
+    {
+      "coluna": "default",
+      "f1_sem_coluna": 0.4362,
+      "delta_f1": 0.0
+    },
+    {
+      "coluna": "balance",
+      "f1_sem_coluna": 0.4367,
+      "delta_f1": 0.0005
+    },
+    {
+      "coluna": "marital",
+      "f1_sem_coluna": 0.4379,
+      "delta_f1": 0.0017
+    },
+    {
+      "coluna": "campaign",
+      "f1_sem_coluna": 0.4393,
+      "delta_f1": 0.0031
+    },
+    {
+      "coluna": "contact",
+      "f1_sem_coluna": 0.4425,
+      "delta_f1": 0.0063
+    },
+    {
+      "coluna": "job",
+      "f1_sem_coluna": 0.446,
+      "delta_f1": 0.0098
+    }
+  ],
+  "final": [
+    {
+      "cenario": "final (conjunto mínimo)",
+      "modelo": "Regressão Logística",
+      "acuracia": 0.7732,
+      "precisao": 0.2781,
+      "recall": 0.5879,
+      "f1": 0.3776,
+      "roc_auc": 0.7572,
+      "f1_cv_media": 0.3738,
+      "f1_cv_dp": 0.0067,
+      "tempo_s": 0.7
+    },
+    {
+      "cenario": "final (conjunto mínimo)",
+      "modelo": "Árvore de Decisão",
+      "acuracia": 0.8821,
+      "precisao": 0.4948,
+      "recall": 0.3617,
+      "f1": 0.4179,
+      "roc_auc": 0.7168,
+      "f1_cv_media": 0.4016,
+      "f1_cv_dp": 0.0093,
+      "tempo_s": 0.6
+    },
+    {
+      "cenario": "final (conjunto mínimo)",
+      "modelo": "Random Forest",
+      "acuracia": 0.815,
+      "precisao": 0.3423,
+      "recall": 0.6314,
+      "f1": 0.444,
+      "roc_auc": 0.7933,
+      "f1_cv_media": 0.4366,
+      "f1_cv_dp": 0.0072,
+      "tempo_s": 24.4
+    },
+    {
+      "cenario": "final (conjunto mínimo)",
+      "modelo": "k-NN",
+      "acuracia": 0.8795,
+      "precisao": 0.4687,
+      "recall": 0.2262,
+      "f1": 0.3051,
+      "roc_auc": 0.724,
+      "f1_cv_media": 0.2858,
+      "f1_cv_dp": 0.0186,
+      "tempo_s": 67.5
+    },
+    {
+      "cenario": "final (conjunto mínimo)",
+      "modelo": "Gradient Boosting",
+      "acuracia": 0.8966,
+      "precisao": 0.6964,
+      "recall": 0.2067,
+      "f1": 0.3188,
+      "roc_auc": 0.7848,
+      "f1_cv_media": 0.2955,
+      "f1_cv_dp": 0.0232,
+      "tempo_s": 11.0
+    }
+  ],
+  "features_final": [
+    "job",
+    "education",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "removidas_final": {
+    "age": "atributo protegido (art. 6, IX)",
+    "marital": "atributo protegido (art. 6, IX)",
+    "default": "remoção manual (minimização)",
+    "balance": "remoção manual (minimização)",
+    "housing": "remoção manual (minimização)",
+    "loan": "remoção manual (minimização)",
+    "duration": "remoção manual (minimização)"
+  },
+  "drift": [
+    {
+      "coluna": "day",
+      "intensidade": 0.1,
+      "psi": 0.1039,
+      "status": "atenção",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4358,
+      "queda_f1_pct": 1.8
+    },
+    {
+      "coluna": "day",
+      "intensidade": 0.3,
+      "psi": 0.191,
+      "status": "atenção",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4306,
+      "queda_f1_pct": 3.0
+    },
+    {
+      "coluna": "previous",
+      "intensidade": 0.5,
+      "psi": 9.0158,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.3953,
+      "queda_f1_pct": 11.0
+    },
+    {
+      "coluna": "campaign",
+      "intensidade": 0.35,
+      "psi": 3.4352,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4516,
+      "queda_f1_pct": -1.7
+    },
+    {
+      "coluna": "campaign",
+      "intensidade": 1.0,
+      "psi": 7.5342,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4681,
+      "queda_f1_pct": -5.4
+    },
+    {
+      "coluna": "pdays",
+      "intensidade": 1.0,
+      "psi": 9.1351,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.3298,
+      "queda_f1_pct": 25.7
+    },
+    {
+      "coluna": "month",
+      "intensidade": 0.05,
+      "psi": 0.1144,
+      "status": "atenção",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4238,
+      "queda_f1_pct": 4.5
+    },
+    {
+      "coluna": "month",
+      "intensidade": 0.3,
+      "psi": 1.3523,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.3521,
+      "queda_f1_pct": 20.7
+    },
+    {
+      "coluna": "contact",
+      "intensidade": 0.1,
+      "psi": 0.09,
+      "status": "estável",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4333,
+      "queda_f1_pct": 2.4
+    },
+    {
+      "coluna": "contact",
+      "intensidade": 0.3,
+      "psi": 0.59,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4124,
+      "queda_f1_pct": 7.1
+    },
+    {
+      "coluna": "poutcome",
+      "intensidade": 0.1,
+      "psi": 0.1371,
+      "status": "atenção",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.3979,
+      "queda_f1_pct": 10.4
+    },
+    {
+      "coluna": "poutcome",
+      "intensidade": 0.3,
+      "psi": 0.7887,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.336,
+      "queda_f1_pct": 24.3
+    },
+    {
+      "coluna": "job",
+      "intensidade": 0.3,
+      "psi": 1.2773,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4428,
+      "queda_f1_pct": 0.3
+    },
+    {
+      "coluna": "education",
+      "intensidade": 0.3,
+      "psi": 0.7093,
+      "status": "mudança significativa",
+      "f1_treino_teste": 0.444,
+      "f1_producao": 0.4472,
+      "queda_f1_pct": -0.7
+    }
+  ],
+  "psi_sem_deslocamento": {
+    "job": 0.0017,
+    "education": 0.0008,
+    "contact": 0.0,
+    "day": 0.0005,
+    "month": 0.001,
+    "campaign": 0.0003,
+    "pdays": 0.0002,
+    "previous": 0.0002,
+    "poutcome": 0.0004
+  },
+  "export_registro": "experimentos\\export\\v20261203-001757"
+}

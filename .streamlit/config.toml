@@ -1,0 +1,71 @@
+[theme]
+base = "light"
+
+# Superfícies e tinta -------------------------------------------------------
+backgroundColor = "#fcfcfb"
+secondaryBackgroundColor = "#f3f2ee"
+textColor = "#0b0b0b"
+primaryColor = "#2a78d6"
+linkColor = "#2a78d6"
+borderColor = "#e4e3dc"
+
+# Tipografia ----------------------------------------------------------------
+font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+headingFont = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+codeFont = "'JetBrains Mono', 'SF Mono', Consolas, monospace"
+baseFontSize = 15
+headingFontSizes = ["1.55rem", "1.22rem", "1.02rem", "0.92rem", "0.84rem", "0.78rem"]
+headingFontWeights = [640, 620, 600, 600, 600, 600]
+
+# Forma ---------------------------------------------------------------------
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+showSidebarBorder = true
+
+# Tabelas -------------------------------------------------------------------
+dataframeBorderColor = "#e4e3dc"
+dataframeHeaderBackgroundColor = "#f3f2ee"
+
+# Cores de gráfico — paleta categórica validada (CVD ΔE 9.1 / normal ΔE 19.6).
+# Streamlit aplica esta ordem fixa a todo gráfico Plotly, em claro e escuro.
+chartCategoricalColors = [
+  "#2a78d6", "#eb6834", "#1baf7a", "#eda100",
+  "#e87ba4", "#008300", "#4a3aa7", "#e34948",
+]
+chartSequentialColors = [
+  "#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec",
+  "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab",
+]
+chartDivergingColors = [
+  "#104281", "#184f95", "#256abf", "#3987e5", "#86b6ef",
+  "#f0efec",
+  "#f0a9a8", "#e87b7a", "#e34948", "#c93130", "#a32625",
+]
+
+[theme.sidebar]
+backgroundColor = "#f7f6f3"
+secondaryBackgroundColor = "#eceae4"
+borderColor = "#e4e3dc"
+
+[theme.dark]
+backgroundColor = "#1a1a19"
+secondaryBackgroundColor = "#232322"
+textColor = "#ffffff"
+primaryColor = "#3987e5"
+linkColor = "#3987e5"
+borderColor = "#333331"
+dataframeBorderColor = "#333331"
+dataframeHeaderBackgroundColor = "#232322"
+chartCategoricalColors = [
+  "#3987e5", "#d95926", "#199e70", "#c98500",
+  "#d55181", "#008300", "#9085e9", "#e66767",
+]
+
+[theme.dark.sidebar]
+backgroundColor = "#151514"
+secondaryBackgroundColor = "#232322"
+borderColor = "#333331"
+
+[server]
+headless = true

@@ -1,0 +1,61 @@
+{
+  "run_id": "0acfafca9023",
+  "timestamp_utc": "2026-12-03T03:14:04+00:00",
+  "seed": 42,
+  "ambiente": {
+    "python": "3.13.4",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.4.3"
+  },
+  "cenario": "principal sem class_weight",
+  "modelo": "Árvore de Decisão",
+  "parametros": {
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 6,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 50,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "dados_sha256": "7ced3ff9c30ec57c3644572b59f5e4214dc550caf95f332eb812cf53c5b42077",
+  "n_linhas": 45211,
+  "test_size": 0.3,
+  "hash_treino": "4990edb0df8884d5",
+  "hash_teste": "5d729c7e026cb335",
+  "features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "removidas": {
+    "duration": "remoção manual (minimização)"
+  },
+  "metricas": {
+    "acuracia": 0.8943,
+    "precisao": 0.6509,
+    "recall": 0.2079,
+    "f1": 0.3152,
+    "roc_auc": 0.7163,
+    "tempo_s": 0.3
+  }
+}

@@ -1,0 +1,11 @@
+data,coluna,problema,linhas,decisao,responsavel,status
+2026-12-03,poutcome,"5 linhas com pdays/previous preenchidos mas poutcome = unknown (viola regra de consistência entre colunas)",5,"Manter: 0,01% da base, sem efeito no modelo. Registrar e pedir à fonte a correção; regra passa a bloquear novas cargas",Mayara (curadora),aberto
+2026-12-03,contact,"28,8% de 'unknown' no canal de contato, concentrado no início do período (maio-jun/2008)",13020,"Manter 'unknown' como categoria explícita (ausência informativa); não imputar",Mayara (curadora),resolvido
+2026-12-03,education,"4,1% de 'unknown' na escolaridade",1857,"Manter 'unknown' como categoria; não imputar para não inventar dado pessoal",Mayara (curadora),resolvido
+2026-12-03,job,"0,6% de 'unknown' na profissão",288,"Manter 'unknown' como categoria",Mayara (curadora),resolvido
+2026-12-03,poutcome,"81,7% de 'unknown' estrutural: cliente nunca contatado antes (pdays = -1)",36959,"Não é falha de coleta: excluído do cálculo de completude e documentado no dicionário",Mayara (curadora),resolvido
+2026-12-03,pdays,"Valor sentinela -1 = nunca contatado (não é número de dias)",36954,"Documentado; PSI corrigido para manter o -1 em faixa própria",Mayara (curadora),resolvido
+2026-12-03,previous,"Valor extremo 275 contatos anteriores (1 linha) viola regra de plausibilidade <= 100",1,"Manter (modelos de árvore são robustos); sinalizado para verificação na fonte",Mayara (curadora),aberto
+2026-12-03,duration,"Vazamento de alvo: só conhecido após a ligação",45211,"Removida das features do modelo",Mayara (curadora),resolvido
+2026-12-03,day/month,"Ano ausente: não dá para reconstruir a data nem separar treino/teste no tempo",45211,"Documentado como limitação; divisão aleatória estratificada conforme enunciado",Mayara (curadora),aceito
+2026-12-03,(base),"OpenML bloqueado no ambiente de execução",0,"Carga pela cópia versionada data/bank-full.csv com SHA-256 registrado",Mayara (curadora),resolvido

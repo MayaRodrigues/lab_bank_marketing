@@ -1,0 +1,70 @@
+{
+  "run_id": "486c3ab268c5",
+  "timestamp_utc": "2026-12-03T03:14:03+00:00",
+  "seed": 42,
+  "ambiente": {
+    "python": "3.13.4",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.4.3"
+  },
+  "cenario": "principal (bloqueio + sem duration)",
+  "modelo": "Gradient Boosting",
+  "parametros": {
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "dados_sha256": "7ced3ff9c30ec57c3644572b59f5e4214dc550caf95f332eb812cf53c5b42077",
+  "n_linhas": 45211,
+  "test_size": 0.3,
+  "hash_treino": "4990edb0df8884d5",
+  "hash_teste": "5d729c7e026cb335",
+  "features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "removidas": {
+    "duration": "remoção manual (minimização)"
+  },
+  "metricas": {
+    "acuracia": 0.896,
+    "precisao": 0.6825,
+    "recall": 0.2086,
+    "f1": 0.3195,
+    "roc_auc": 0.7955,
+    "f1_cv_media": 0.301,
+    "f1_cv_dp": 0.022,
+    "tempo_s": 19.6
+  }
+}

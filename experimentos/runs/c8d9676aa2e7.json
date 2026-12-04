@@ -1,0 +1,62 @@
+{
+  "run_id": "c8d9676aa2e7",
+  "timestamp_utc": "2026-12-03T01:25:37+00:00",
+  "seed": 42,
+  "ambiente": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "cenario": "E. D + remove financeiros (balance, default, housing, loan)",
+  "modelo": "Regressão Logística",
+  "parametros": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "dados_sha256": "7ced3ff9c30ec57c3644572b59f5e4214dc550caf95f332eb812cf53c5b42077",
+  "n_linhas": 45211,
+  "test_size": 0.3,
+  "hash_treino": "4990edb0df8884d5",
+  "hash_teste": "5d729c7e026cb335",
+  "features": [
+    "job",
+    "education",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "removidas": {
+    "age": "atributo protegido (art. 6, IX)",
+    "marital": "atributo protegido (art. 6, IX)",
+    "default": "remoção manual (minimização)",
+    "balance": "remoção manual (minimização)",
+    "housing": "remoção manual (minimização)",
+    "loan": "remoção manual (minimização)",
+    "duration": "remoção manual (minimização)"
+  },
+  "metricas": {
+    "acuracia": 0.7732,
+    "precisao": 0.2781,
+    "recall": 0.5879,
+    "f1": 0.3776,
+    "roc_auc": 0.7572,
+    "tempo_s": 0.2
+  }
+}
